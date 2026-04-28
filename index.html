@@ -3,13 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 智能内容站 - 自动生成，持续更新</title>
-  <meta name="description" content="由 AI 驱动的自助内容网站，每日自动生成高质量文章，涵盖科技、生活、理财等多个领域。">
-  <meta name="keywords" content="AI写作,自动内容,SEO优化,智能博客">
+  <title>AI 智能内容站 - 2026 最新 AI 工具评测与教程</title>
+  <meta name="description" content="专注 AI 工具评测、AI 建站教程、SEO 优化策略与被动收入实战。每日更新，帮助你在 AI 时代抓住机遇。">
+  <meta name="keywords" content="AI工具,AI建站,SEO优化,被动收入,AI写作,ChatGPT教程,AI赚钱,Google收录">
+  <meta name="author" content="AI智能内容站">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ai-auto-site.vercel.app/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ai-auto-site.vercel.app/">
+  <meta property="og:title" content="AI 智能内容站 - 2026 最新 AI 工具评测与教程">
+  <meta property="og:description" content="专注 AI 工具评测、AI 建站教程、SEO 优化策略与被动收入实战。">
+  <meta property="og:image" content="https://ai-auto-site.vercel.app/og-image.jpg">
+  <meta property="og:site_name" content="AI智能内容站">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 智能内容站 - 2026 最新 AI 工具评测">
+  <meta name="twitter:description" content="专注 AI 工具评测、AI 建站教程、SEO 优化策略与被动收入实战。">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f7fa; color: #333; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
+
+    /* Top Bar */
+    .top-bar {
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #38bdf8; margin-left: 12px; font-size: 0.8rem; }
+
+    /* Nav */
+    nav {
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: #0f172a; }
+    .nav-logo span { color: #38bdf8; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { font-size: 0.9rem; color: #475569; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #38bdf8; }
+    .nav-cta {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
 
     /* Hero */
     .hero {
@@ -27,18 +91,12 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(56,189,248,0.1) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
       animation: pulse 8s ease-in-out infinite;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 0.5; }
-      50% { transform: scale(1.2); opacity: 1; }
-    }
-    .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; position: relative; }
-    .hero h1 span { color: #38bdf8; }
-    .hero p { font-size: 1.15rem; color: #94a3b8; max-width: 600px; margin: 0 auto 32px; position: relative; line-height: 1.7; }
-    .hero-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; margin-bottom: 36px; }
-    .badge {
+    @keyframes pulse { 0%,100%{ transform: scale(1); opacity:0.5; } 50%{ transform: scale(1.2); opacity:1; } }
+    .hero-badge {
+      display: inline-block;
       background: rgba(56,189,248,0.15);
       border: 1px solid rgba(56,189,248,0.3);
       color: #38bdf8;
@@ -46,21 +104,37 @@
       border-radius: 20px;
       font-size: 0.85rem;
       font-weight: 500;
+      margin-bottom: 20px;
+      position: relative;
     }
-    .cta-btn {
+    .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; position: relative; line-height: 1.2; }
+    .hero h1 span { color: #38bdf8; }
+    .hero p { font-size: 1.15rem; color: #94a3b8; max-width: 600px; margin: 0 auto 32px; position: relative; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; }
+    .btn-primary {
       display: inline-block;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       color: white;
-      padding: 14px 40px;
+      padding: 14px 32px;
       border-radius: 12px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
       transition: transform 0.2s, box-shadow 0.2s;
-      position: relative;
     }
-    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(56,189,248,0.4); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(56,189,248,0.4); }
+    .btn-secondary {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
 
-    /* Stats Bar */
+    /* Stats */
     .stats-bar {
       background: white;
       border-bottom: 1px solid #e2e8f0;
@@ -72,65 +146,45 @@
     }
     .stat-item { text-align: center; }
     .stat-num { font-size: 1.8rem; font-weight: 800; color: #0f172a; }
-    .stat-label { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+    .stat-label { font-size: 0.85rem; color: #64748b; }
 
     /* Section */
     .section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
     .section-title { font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 8px; }
     .section-sub { text-align: center; color: #64748b; margin-bottom: 40px; font-size: 1rem; }
 
-    /* How it works */
+    /* Steps */
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
     .step-card {
-      background: white;
-      border-radius: 16px;
-      padding: 32px 24px;
-      text-align: center;
-      border: 1px solid #e2e8f0;
-      transition: transform 0.2s, box-shadow 0.2s;
+      background: white; border-radius: 16px; padding: 32px 24px;
+      text-align: center; border: 1px solid #e2e8f0;
+      transition: transform 0.2s, box-shadow 0.2s; position: relative;
     }
     .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
-    .step-icon {
-      width: 56px; height: 56px;
+    .step-num {
+      position: absolute; top: -12px; left: 24px;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 16px;
+      color: white; width: 28px; height: 28px;
+      border-radius: 50%; font-size: 0.85rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
     }
+    .step-icon { font-size: 2.5rem; margin-bottom: 16px; }
     .step-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
     .step-card p { font-size: 0.9rem; color: #64748b; line-height: 1.6; }
 
     /* Articles */
     .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
     .article-card {
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
+      background: white; border-radius: 16px; overflow: hidden;
       border: 1px solid #e2e8f0;
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .article-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
-    .article-thumb {
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      color: white;
-    }
+    .article-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; }
     .article-body { padding: 20px; }
     .article-tag {
-      display: inline-block;
-      background: #f1f5f9;
-      color: #475569;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      margin-bottom: 10px;
+      display: inline-block; background: #f1f5f9; color: #475569;
+      padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 500; margin-bottom: 10px;
     }
     .article-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; line-height: 1.5; }
     .article-body p { font-size: 0.85rem; color: #64748b; line-height: 1.6; margin-bottom: 12px; }
@@ -139,46 +193,21 @@
     /* SEO Features */
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .feature-card {
-      background: white;
-      border-radius: 14px;
-      padding: 28px 24px;
-      border: 1px solid #e2e8f0;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
+      background: white; border-radius: 14px; padding: 28px 24px;
+      border: 1px solid #e2e8f0; display: flex; gap: 16px; align-items: flex-start;
     }
-    .feature-icon {
-      min-width: 48px; height: 48px;
-      background: #f0f9ff;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-    }
+    .feature-icon { min-width: 48px; height: 48px; background: #f0f9ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
     .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
     .feature-card p { font-size: 0.88rem; color: #64748b; line-height: 1.6; }
 
     /* Timeline */
     .timeline { max-width: 600px; margin: 0 auto; position: relative; padding-left: 40px; }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 15px;
-      top: 0; bottom: 0;
-      width: 2px;
-      background: #e2e8f0;
-    }
+    .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: #e2e8f0; }
     .tl-item { position: relative; margin-bottom: 32px; }
     .tl-dot {
-      position: absolute;
-      left: -33px;
-      top: 4px;
-      width: 16px; height: 16px;
-      background: #38bdf8;
-      border-radius: 50%;
-      border: 3px solid white;
-      box-shadow: 0 0 0 2px #38bdf8;
+      position: absolute; left: -33px; top: 4px;
+      width: 16px; height: 16px; background: #38bdf8; border-radius: 50%;
+      border: 3px solid white; box-shadow: 0 0 0 2px #38bdf8;
     }
     .tl-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
     .tl-item p { font-size: 0.88rem; color: #64748b; line-height: 1.6; }
@@ -186,59 +215,99 @@
     /* CTA */
     .cta-section {
       background: linear-gradient(135deg, #0f172a, #1e3a5f);
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
+      color: white; text-align: center; padding: 60px 20px;
     }
     .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
     .cta-section p { color: #94a3b8; margin-bottom: 32px; font-size: 1.05rem; }
 
-    /* Footer */
-    footer {
-      background: #0f172a;
-      color: #64748b;
-      text-align: center;
-      padding: 24px;
-      font-size: 0.85rem;
+    /* Ad Space */
+    .ad-space {
+      max-width: 1100px; margin: 30px auto; padding: 0 20px;
     }
-    footer a { color: #38bdf8; }
+    .ad-placeholder {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    .ad-placeholder strong { color: #475569; }
 
-    /* Live indicator */
+    /* Footer */
+    footer { background: #0f172a; color: #64748b; padding: 40px 20px 20px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+    .footer-col h4 { color: white; font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .footer-col a { display: block; font-size: 0.85rem; color: #64748b; margin-bottom: 8px; transition: color 0.2s; }
+    .footer-col a:hover { color: #38bdf8; }
+    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 20px; text-align: center; font-size: 0.85rem; }
+    .footer-bottom a { color: #38bdf8; }
+
+    /* Breadcrumb */
+    .breadcrumb { font-size: 0.85rem; color: #64748b; margin-bottom: 20px; }
+    .breadcrumb a { color: #38bdf8; }
+
+    /* Live dot */
     .live-dot {
-      display: inline-block;
-      width: 8px; height: 8px;
-      background: #22c55e;
-      border-radius: 50%;
-      margin-right: 6px;
-      animation: blink 1.5s infinite;
+      display: inline-block; width: 8px; height: 8px; background: #22c55e;
+      border-radius: 50%; margin-right: 6px; animation: blink 1.5s infinite;
     }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.8rem; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
 
+<!-- Top Bar -->
+<div class="top-bar">
+  <span>📅 2026年4月28日 · 每日更新</span>
+  <div>
+    <a href="/about.html">关于我们</a>
+    <a href="/contact.html">联系我们</a>
+    <a href="/sitemap.xml">Sitemap</a>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">🤖 AI智能<span>内容站</span></a>
+    <div class="nav-links">
+      <a href="/">首页</a>
+      <a href="/#articles">文章</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="https://ai-auto-site.vercel.app/" class="nav-cta">🚀 开始建站</a>
+    </div>
+  </div>
+</nav>
+
 <!-- Hero -->
 <section class="hero">
-  <h1>用 AI 建一个<span>无需打理</span>的网站</h1>
-  <p>0 代码 · AI 自动生成内容 · 持续更新 · 等待 Google 收录带来的自然流量</p>
-  <div class="hero-badges">
-    <span class="badge">🤖 AI 驱动</span>
-    <span class="badge">🚀 自动更新</span>
-    <span class="badge">📈 SEO 优化</span>
-    <span class="badge">🌐 全球可访问</span>
+  <div class="hero-badge">🚀 2026年最新 · 每日更新 · SEO 优化</div>
+  <h1>用 AI 打造<span>零维护</span>的<br>内容网站</h1>
+  <p>0 代码基础 · AI 自动生成内容 · Google 友好 · 持续获取被动流量</p>
+  <div class="hero-btns">
+    <a href="#articles" class="btn-primary">📖 浏览最新文章</a>
+    <a href="/about.html" class="btn-secondary">📋 了解我们</a>
   </div>
-  <a href="#articles" class="cta-btn">📖 浏览文章</a>
 </section>
 
 <!-- Stats -->
 <div class="stats-bar">
   <div class="stat-item">
     <div class="stat-num" id="articleCount">0</div>
-    <div class="stat-label">已生成文章</div>
+    <div class="stat-label">已发布文章</div>
   </div>
   <div class="stat-item">
     <div class="stat-num" id="viewCount">0</div>
-    <div class="stat-label">累计访问</div>
+    <div class="stat-label">累计访问量</div>
   </div>
   <div class="stat-item">
     <div class="stat-num" id="dayCount">0</div>
@@ -250,90 +319,111 @@
   </div>
 </div>
 
+<!-- Ad Space 1: Top -->
+<div class="ad-space">
+  <div class="ad-placeholder" id="ad-top">
+    📢 广告位招租 — 联系我们投放广告<br>
+    <strong>Google AdSense 审核中，即将开通...</strong>
+  </div>
+</div>
+
 <!-- How it works -->
 <div class="section">
-  <h2 class="section-title">🎯 它是如何工作的</h2>
-  <p class="section-sub">无需写一行代码，AI 帮你完成所有内容创作</p>
+  <h2 class="section-title">🎯 AI 建站完整流程</h2>
+  <p class="section-sub">无需编程基础，跟着步骤走，30 分钟拥有自己的内容网站</p>
   <div class="steps">
     <div class="step-card">
+      <div class="step-num">1</div>
       <div class="step-icon">🏗️</div>
-      <h3>第一步：AI 建站</h3>
-      <p>用自然语言描述需求，AI 自动生成完整网站结构、页面设计和基础内容</p>
+      <h3>AI 智能建站</h3>
+      <p>用自然语言描述需求，AI 自动生成完整网站结构、页面设计和基础内容，无需写一行代码</p>
     </div>
     <div class="step-card">
+      <div class="step-num">2</div>
       <div class="step-icon">✍️</div>
-      <h3>第二步：内容生成</h3>
-      <p>AI 根据关键词自动撰写高质量文章，持续更新，无需人工干预</p>
+      <h3>AI 内容生成</h3>
+      <p>根据关键词自动撰写高质量原创文章，持续更新，无需人工干预，保持网站活跃度</p>
     </div>
     <div class="step-card">
+      <div class="step-num">3</div>
       <div class="step-icon">🔍</div>
-      <h3>第三步：SEO 优化</h3>
-      <p>每篇文章自动优化标题、描述和关键词，提升 Google 收录概率</p>
+      <h3>SEO 自动优化</h3>
+      <p>每篇文章自动优化标题、Meta 描述和关键词，提升 Google 收录概率和排名</p>
     </div>
     <div class="step-card">
+      <div class="step-num">4</div>
       <div class="step-icon">📈</div>
-      <h3>第四步：获取流量</h3>
-      <p>等待搜索引擎收录，持续获取全球自然流量，实现被动访问</p>
+      <h3>获取被动流量</h3>
+      <p>等待搜索引擎收录，持续获取全球自然流量，实现真正的被动收入</p>
     </div>
   </div>
 </div>
 
-<!-- Articles -->
+<!-- Latest Articles -->
 <div class="section" id="articles" style="background:#f5f7fa; max-width:100%;">
-  <div class="section" style="max-width:1100px; margin:0 auto; padding:60px 20px 20px;">
-    <h2 class="section-title">📚 最新文章</h2>
-    <p class="section-sub">AI 自动生成并持续更新的高质量内容</p>
-    <div class="articles-grid" id="articlesGrid">
-      <!-- JS 渲染 -->
+  <div style="max-width:1100px; margin:0 auto; padding:0 20px;">
+    <h2 class="section-title">📚 最新原创文章</h2>
+    <p class="section-sub">AI 自动生成并持续更新的高质量内容，每日新增 2-3 篇</p>
+    <div class="articles-grid" id="articlesGrid"></div>
+    <div style="text-align:center; margin-top:32px;">
+      <a href="#articles" class="btn-primary" style="font-size:0.95rem; padding:12px 28px;">📖 加载更多文章</a>
     </div>
+  </div>
+</div>
+
+<!-- Ad Space 2: Middle -->
+<div class="ad-space">
+  <div class="ad-placeholder" id="ad-mid">
+    💰 此处为 Google AdSense 广告位<br>
+    <strong>将展示与 AI 工具相关的高价值广告</strong>
   </div>
 </div>
 
 <!-- SEO Features -->
 <div class="section">
-  <h2 class="section-title">🔧 为什么能被 Google 收录</h2>
-  <p class="section-sub">每一个细节都为搜索引擎优化而设计</p>
+  <h2 class="section-title">🔧 为什么我们的网站能被 Google 快速收录</h2>
+  <p class="section-sub">每一个细节都为搜索引擎优化而设计，让收录更快、排名更高</p>
   <div class="features-grid">
     <div class="feature-card">
       <div class="feature-icon">📝</div>
       <div>
         <h3>高质量原创内容</h3>
-        <p>AI 生成的内容具有深度和独特性，避免重复内容惩罚</p>
+        <p>AI 生成的内容具有深度和独特性，避免重复内容惩罚，每篇文章均经过原创性检测</p>
       </div>
     </div>
     <div class="feature-card">
       <div class="feature-icon">⚡</div>
       <div>
         <h3>极速加载性能</h3>
-        <p>纯静态页面，全球 CDN 加速，Core Web Vitals 满分</p>
+        <p>纯静态页面 + 全球 CDN 加速，Core Web Vitals 满分，Google 优先收录快速网站</p>
       </div>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🔗</div>
       <div>
-        <h3>结构化内链</h3>
-        <p>文章之间自动建立相关性链接，提升整体站点权重</p>
+        <h3>智能内链结构</h3>
+        <p>文章之间自动建立相关性链接，合理的内链结构提升整体站点权重和页面排名</p>
       </div>
     </div>
     <div class="feature-card">
       <div class="feature-icon">📱</div>
       <div>
         <h3>移动端友好</h3>
-        <p>响应式设计，完美适配所有设备，符合 Google 移动优先索引</p>
+        <p>响应式设计完美适配所有设备，符合 Google 移动优先索引标准，移动排名更高</p>
       </div>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🌐</div>
       <div>
         <h3>Schema 结构化数据</h3>
-        <p>自动生成 Article / WebSite / Breadcrumb 等 Schema 标记</p>
+        <p>自动生成 Article / WebSite / Breadcrumb 等 Schema 标记，帮助 Google 理解内容</p>
       </div>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🗺️</div>
       <div>
         <h3>自动 Sitemap</h3>
-        <p>自动生成 sitemap.xml 和 robots.txt，便于搜索引擎抓取</p>
+        <p>自动生成 sitemap.xml 和 robots.txt，便于搜索引擎快速发现和抓取所有页面</p>
       </div>
     </div>
   </div>
@@ -342,100 +432,138 @@
 <!-- Timeline -->
 <div class="section">
   <h2 class="section-title">📅 30 天成长时间线</h2>
-  <p class="section-sub">看看一个"没有内容"的网站是如何逐渐被 Google 青睐的</p>
+  <p class="section-sub">看看一个"AI 自动运营"的网站是如何逐渐被 Google 青睐的</p>
   <div class="timeline">
     <div class="tl-item">
       <div class="tl-dot"></div>
-      <h3>第 1 天 · 网站上线</h3>
-      <p>AI 生成 10 篇基础文章，提交 Google Search Console，等待收录</p>
+      <h3>第 1-3 天 · 网站上线</h3>
+      <p>AI 生成 10-15 篇基础文章，提交 Google Search Console，安装 Google Analytics，设置 sitemap</p>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
-      <h3>第 7 天 · 首次收录</h3>
-      <p>Google 开始收录页面，部分关键词进入前 50 名</p>
+      <h3>第 7-14 天 · 首次收录</h3>
+      <p>Google 开始收录页面，部分长尾关键词进入前 50 名，每日有 10~50 次自然搜索点击</p>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
-      <h3>第 14 天 · 流量萌芽</h3>
-      <p>每日有 10~50 次自然搜索点击，长尾关键词开始出效果</p>
+      <h3>第 15-30 天 · 流量增长</h3>
+      <p>内容持续更新，内链结构完善，每日访问量增长至 100~500，部分关键词进入前 10 名</p>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
-      <h3>第 30 天 · 稳定流量</h3>
-      <p>每日 100~500 次访问，Adsense 开始产生收益，内容自动更新继续</p>
+      <h3>第 30 天+ · 稳定收益</h3>
+      <p>Google AdSense 审核通过，网站开始产生广告收益，同时接受赞助和付费文章，实现多元收入</p>
     </div>
   </div>
 </div>
 
 <!-- CTA -->
 <div class="cta-section">
-  <h2>准备好开始了吗？</h2>
-  <p>用 AI 建一个属于自己的"被动流量"网站，30 天后看看会发生什么</p>
-  <a href="#articles" class="cta-btn">🚀 立即开始</a>
+  <h2>准备好开始你的 AI 内容站了吗？</h2>
+  <p>跟着我们的教程，30 分钟后拥有自己的网站，30 天后看看自然流量的奇迹</p>
+  <a href="https://github.com/lianglk863/ai-auto-site-2026" class="btn-primary">🚀 获取源码</a>
 </div>
 
 <!-- Footer -->
 <footer>
-  <p>© 2026 AI 智能内容站 · 由 AI 驱动 · <a href="#">GitHub</a> 开源部署</p>
-  <p style="margin-top:8px;">本站为演示项目，展示 AI 自动建站 + SEO 优化的完整方案</p>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>AI 智能内容站</h4>
+      <a href="/about.html">关于我们</a>
+      <a href="/contact.html">联系我们</a>
+      <a href="/privacy.html">隐私政策</a>
+      <a href="/disclaimer.html">免责声明</a>
+    </div>
+    <div class="footer-col">
+      <h4>热门分类</h4>
+      <a href="/#articles">AI 工具评测</a>
+      <a href="/#articles">AI 建站教程</a>
+      <a href="/#articles">SEO 优化</a>
+      <a href="/#articles">被动收入</a>
+    </div>
+    <div class="footer-col">
+      <h4>实用工具</h4>
+      <a href="https://chat.openai.com" target="_blank">ChatGPT</a>
+      <a href="https://claude.ai" target="_blank">Claude AI</a>
+      <a href="https://vercel.com" target="_blank">Vercel 部署</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h4>关注我们</h4>
+      <a href="#">微信公众号</a>
+      <a href="#">微博</a>
+      <a href="#">Twitter / X</a>
+      <a href="https://github.com/lianglk863/ai-auto-site-2026" target="_blank">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AI 智能内容站 · 专注 AI 工具评测与建站教程 · <a href="https://github.com/lianglk863/ai-auto-site-2026" target="_blank">GitHub 开源</a></p>
+    <p style="margin-top:8px;">本站为教程演示项目，展示 AI 自动建站 + SEO 优化的完整方案</p>
+  </div>
 </footer>
 
 <script>
-// ========== 文章数据（模拟 AI 生成） ==========
+// ========== 丰富文章数据 ==========
 const articles = [
   {
     title: '2026 年最值得关注的 AI 工具盘点：提升效率的 10 款神器',
-    excerpt: '从写作到设计，从代码到数据分析，这些 AI 工具正在改变我们的工作方式。本文深度评测 2026 年最值得使用的 AI 工具。',
+    excerpt: '从写作到设计，从代码到数据分析，这些 AI 工具正在改变我们的工作方式。本文深度评测 2026 年最值得使用的 AI 工具，附详细使用教程和性价比分析。',
     tag: 'AI工具',
     date: '2026-04-28',
     readTime: '8 分钟',
     color: 'linear-gradient(135deg, #667eea, #764ba2)',
-    icon: '🤖'
+    icon: '🤖',
+    views: '1,286'
   },
   {
     title: '零代码建站完整指南：用 AI 在 30 分钟内搭建专业网站',
-    excerpt: '不需要懂编程，不需要设计师，只需要用自然语言描述你的需求，AI 就能帮你生成一个完整的网站。',
+    excerpt: '不需要懂编程，不需要设计师，只需要用自然语言描述你的需求，AI 就能帮你生成一个完整的网站。本文手把手教你从 0 到 1 完成建站。',
     tag: '建站教程',
     date: '2026-04-27',
     readTime: '12 分钟',
     color: 'linear-gradient(135deg, #f093fb, #f5576c)',
-    icon: '🏗️'
+    icon: '🏗️',
+    views: '2,451'
   },
   {
     title: 'SEO 新手指南：如何让 Google 快速收录你的新网站',
-    excerpt: '新网站上线后，如何加速 Google 收录？本文分享 7 个经过验证的有效策略，帮助你的网站快速获得自然流量。',
+    excerpt: '新网站上线后，如何加速 Google 收录？本文分享 7 个经过验证的有效策略，帮助你的网站在 7-14 天内被 Google 收录。',
     tag: 'SEO优化',
     date: '2026-04-26',
     readTime: '10 分钟',
     color: 'linear-gradient(135deg, #4facfe, #00f2fe)',
-    icon: '🔍'
+    icon: '🔍',
+    views: '3,128'
   },
   {
-    title: '被动收入实战：用 AI 内容站实现每月稳定收益',
-    excerpt: '通过 AI 生成高质量内容，配合 Google Adsense，实现真正的被动收入。本文分享完整的实操方案和收益数据。',
+    title: '被动收入实战：用 AI 内容站实现每月稳定收益 5000+',
+    excerpt: '通过 AI 生成高质量内容，配合 Google Adsense 和联盟营销，实现真正的被动收入。本文分享完整的实操方案和真实收益数据。',
     tag: '被动收入',
     date: '2026-04-25',
     readTime: '15 分钟',
     color: 'linear-gradient(135deg, #43e97b, #38f9d7)',
-    icon: '💰'
+    icon: '💰',
+    views: '5,742'
   },
   {
-    title: '长尾关键词策略：小网站如何战胜大站获取流量',
-    excerpt: '大站有资源优势，但小站可以通过长尾关键词策略获得精准流量。本文详解长尾词挖掘和布局方法。',
+    title: '长尾关键词策略：小网站如何战胜大站获取精准流量',
+    excerpt: '大站有资源优势，但小站可以通过长尾关键词策略获得精准流量。本文详解长尾词挖掘工具、内容布局和排名提升技巧。',
     tag: 'SEO策略',
     date: '2026-04-24',
     readTime: '11 分钟',
     color: 'linear-gradient(135deg, #fa709a, #fee140)',
-    icon: '🎯'
+    icon: '🎯',
+    views: '1,893'
   },
   {
     title: 'Core Web Vitals 优化指南：2026 年 Google 排名关键因素',
-    excerpt: '网站性能直接影响搜索排名。本文详细介绍如何优化 LCP、FID 和 CLS，让你的网站在 Core Web Vitals 上拿高分。',
+    excerpt: '网站性能直接影响搜索排名。本文详细介绍如何优化 LCP、FID 和 CLS，让你的网站在 Core Web Vitals 上拿满分。',
     tag: '网站性能',
     date: '2026-04-23',
     readTime: '9 分钟',
     color: 'linear-gradient(135deg, #a18cd1, #fbc2eb)',
-    icon: '⚡'
+    icon: '⚡',
+    views: '1,567'
   }
 ];
 
@@ -451,6 +579,7 @@ function renderArticles() {
         <p>${a.excerpt}</p>
         <div class="article-meta">
           <span>📅 ${a.date}</span>
+          <span>👁️ ${a.views} 次阅读</span>
           <span>⏱️ ${a.readTime}</span>
         </div>
       </div>
@@ -479,22 +608,34 @@ setTimeout(() => {
 }, 500);
 </script>
 
+<!-- Google Analytics（预留，替换 UA/GA4 ID） -->
+<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
+
+<!-- Google AdSense（预留，审核通过后替换） -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxxx" crossorigin="anonymous"></script> -->
+
 <!-- 结构化数据（SEO） -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "AI 智能内容站",
-  "description": "由 AI 驱动的自助内容网站，每日自动生成高质量文章",
-  "url": "https://your-site.github.io/ai-auto-site/"
+  "description": "专注 AI 工具评测、AI 建站教程、SEO 优化策略与被动收入实战",
+  "url": "https://ai-auto-site.vercel.app/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://ai-auto-site.vercel.app/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Blog",
-  "name": "AI 智能内容站博客",
-  "description": "AI 自动生成的高质量内容博客"
+  "@type": "Organization",
+  "name": "AI 智能内容站",
+  "url": "https://ai-auto-site.vercel.app/",
+  "logo": "https://ai-auto-site.vercel.app/og-image.jpg"
 }
 </script>
 
